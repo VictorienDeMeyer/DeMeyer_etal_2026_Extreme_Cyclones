@@ -28,8 +28,8 @@ authors:
       Centre pour l'Étude et la Simulation du Climat à l'Échelle Régionale
       (ESCER), Université du Québec à Montréal, Montréal, Québec, Canada
 
-version: "2.0.0-revised"
-date-released: "2026-11-17"
+version: "2.1.0-minor-revision"
+date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/VictorienDeMeyer/DeMeyer_etal_2026_Extreme_Cyclones"
 # Concept DOI of the Zenodo archive: it always resolves to the latest version.
