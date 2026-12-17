@@ -158,8 +158,8 @@ def plot_rcm_vs_driving(ns, fields, kwargs, var, path):
 
     V = var.upper()
     column_labels = [r'$\Delta EE_{' + V + r',cum|ETC}(x)$',
-                     r'$T_{ETC}^{ERA5}(x) \cdot \Delta \overline{EE_{' + V + r'}}(x)$',
-                     r'$\overline{EE_{' + V + r'}^{SIM}}(x) \cdot \Delta T_{ETC}(x)$']
+                     r'$T_{ETC}^{ERA5}(x) \cdot \Delta \overline{EE_{' + V + r'|ETC}}(x)$',
+                     r'$\overline{EE_{' + V + r'|ETC}^{SIM}}(x) \cdot \Delta T_{ETC}(x)$']
     row_labels = [r'$R$: CRCM6$_{\mathbf{ERA5}}$ $-$ ERA5'] + [rf'$D$: {DRIVING[s]}' for s in drivers]
     for col, text in enumerate(column_labels):
         fig.text(positions[col][0] + width / 2, 0.83 + 0.23 + 0.01, text, ha='center', va='bottom', fontsize=20,
