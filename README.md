@@ -14,7 +14,8 @@ Extratropical cyclones (ETCs) are tracked in hourly ERA5 and CRCM6-GEM5 data ove
 
 The repository contains everything needed to reproduce the results of the article. Releases are archived on Zenodo; the DOI above always points to the latest version:
 - `v1.0.0-submitted`: code of the submitted (discussion) version;
-- `v2.0.0-revised`: code of the revised version.
+- `v2.0.0-revised`: code of the revised version;
+- `v2.1.0-minor-revision`: code after the minor revisions (second round of review).
 
 ## Contents
 - [Simulations and data](#simulations-and-data)
@@ -188,6 +189,8 @@ The revision added the following:
 - the separation of the contributions of the regional model and of the driving data;
 - the comparison with IMERG;
 - the domain and orography figure.
+
+The minor revision added `POSTPROCESSING/check_decomposition_closure.py` (job `JOBS/check_decomposition_closure.sh`): a numerical example at one grid point, and a check over the domain, that the intensity, threshold and occurrence terms of the decomposition add up to the total, computed with the fields of the figures. In the figure notebooks, where a dataset has no ETC-related extreme at a grid point, its undefined mean now takes the same value (its threshold) in the intensity and occurrence terms, and the mean extreme exceedance is written $\overline{EE_{V|ETC}}$ in the labels.
 
 Without `TC_FILTER`, or with `tc_filter = None` in the notebooks, the scripts keep all tracked cyclones and name their outputs as in the submitted version. The code of the submitted version is archived as `v1.0.0-submitted`.
 
