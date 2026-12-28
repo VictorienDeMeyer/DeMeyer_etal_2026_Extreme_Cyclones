@@ -200,3 +200,5 @@ Without `TC_FILTER`, or with `tc_filter = None` in the notebooks, the scripts ke
 Please cite the article and the archived code (`CITATION.cff`; Zenodo DOI above). The code is distributed under the MIT license (`LICENSE`).
 
 Code author: Victorien De Meyer, Centre ESCER, Université du Québec à Montréal, Canada.
+
+The tracking program (`storm_tracks.f90`) was originally written by Katja Winger, with later revisions by Ting-Chen Chen and Victorien De Meyer.
