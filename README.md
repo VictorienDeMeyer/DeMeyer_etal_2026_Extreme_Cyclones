@@ -7,15 +7,16 @@ Analysis code of:
 > De Meyer, V., Di Luca, A., and Chen, T.-C.: Future Projections of Extreme Wind and Precipitation Associated With Extratropical Cyclones Over North America using Regional Climate Simulations, EGUsphere [preprint], https://doi.org/10.5194/egusphere-2026-4825, 2026.
 
 Extratropical cyclones (ETCs) are tracked in hourly ERA5 and CRCM6-GEM5 data over North America. The precipitation and near-surface wind exceedances above the 99th percentile of all hours, within 1000 km of an ETC centre, are then accumulated (`EE_cum|ETC`). This accumulation is decomposed into an intensity term, a threshold term and an occurrence term. With these diagnostics, the code:
-- evaluates the historical simulations against ERA5, and against the IMERG satellite precipitation;
-- separates the contributions of the regional model and of the driving data to the biases;
-- tests the significance of the differences;
-- attributes the projected changes, first over the whole domain and then for the most extreme individual ETCs over northeastern North America (NNA).
+- evaluates the historical simulations (1980–2014) against ERA5 and IMERG, and assesses the added value of the regional model;
+- quantifies the projected changes in ETC-related extremes by the late 21st century (2063–2097, SSP3-7.0);
+- applies the same approach to the most extreme individual ETCs over northeastern North America (NNA), in both periods.
 
 The repository contains everything needed to reproduce the results of the article. Releases are archived on Zenodo; the DOI above always points to the latest version:
 - `v1.0.0-submitted`: code of the submitted (discussion) version;
 - `v2.0.0-revised`: code of the revised version;
-- `v2.1.0-minor-revision`: code after the minor revisions (second round of review).
+- `v2.1.0-minor-revision`: code after the minor revisions (second round of review), used for the accepted article (https://doi.org/10.5281/zenodo.25337567).
+
+The notebooks are stored here without their figures; the Zenodo archive contains them with the figures.
 
 ## Contents
 - [Simulations and data](#simulations-and-data)
@@ -190,7 +191,7 @@ The revision added the following:
 - the comparison with IMERG;
 - the domain and orography figure.
 
-The minor revision added `POSTPROCESSING/check_decomposition_closure.py` (job `JOBS/check_decomposition_closure.sh`): a numerical example at one grid point, and a check over the domain, that the intensity, threshold and occurrence terms of the decomposition add up to the total, computed with the fields of the figures. In the figure notebooks, where a dataset has no ETC-related extreme at a grid point, its undefined mean now takes the same value (its threshold) in the intensity and occurrence terms, and the mean extreme exceedance is written $\overline{EE_{V|ETC}}$ in the labels.
+The minor revision added a numerical check that the terms of the decomposition add up to the total (`POSTPROCESSING/check_decomposition_closure.py`).
 
 Without `TC_FILTER`, or with `tc_filter = None` in the notebooks, the scripts keep all tracked cyclones and name their outputs as in the submitted version. The code of the submitted version is archived as `v1.0.0-submitted`.
 
